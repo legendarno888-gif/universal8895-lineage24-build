@@ -8,7 +8,7 @@ exec > >(tee -a "$logs/session.log") 2>&1
 cd "$source_dir"
 repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --depth=1 --partial-clone --clone-filter=blob:limit=10M --git-lfs --no-clone-bundle
 mkdir -p .repo/local_manifests
-cp "$control/manifests/dreamlte.xml" .repo/local_manifests/
+cp "$control/manifests/dream2lte.xml" .repo/local_manifests/
 # Emit progress while fetching; fail on a real sync error.
 repo sync -c -j4 --no-clone-bundle --no-tags --fail-fast -v 2>&1 | tee "$logs/sync.log"
 repo manifest -r -o "$logs/resolved-manifest.xml"
@@ -27,18 +27,18 @@ for attempt in $(seq 1 20); do
     set +u
     source build/envsetup.sh
     source vendor/lineage/vars/aosp_target_release
-    lunch "lineage_dreamlte-${aosp_target_release}-userdebug"
+    lunch "lineage_dream2lte-${aosp_target_release}-userdebug"
     m -j1 bacon
-  ) 2>&1 | tee "$logs/dreamlte-attempt-${attempt}.log"
+  ) 2>&1 | tee "$logs/dream2lte-attempt-${attempt}.log"
   result=${PIPESTATUS[0]}
   set -e
   if [[ "$result" == 0 ]]; then
-    python3 "$control/ci/collect.py" "$source_dir/out/target/product/dreamlte" "$RUNNER_TEMP/universal8895-roms"
+    python3 "$control/ci/collect.py" "$source_dir/out/target/product/dream2lte" "$RUNNER_TEMP/universal8895-roms"
     ccache -s
     exit 0
   fi
   echo '::error::Build failed. Keeping all objects and waiting up to 45 minutes for an in-place fix.'
-  tail -n 80 "$logs/dreamlte-attempt-${attempt}.log" >> "$GITHUB_STEP_SUMMARY"
+  tail -n 80 "$logs/dream2lte-attempt-${attempt}.log" >> "$GITHUB_STEP_SUMMARY"
   revision=$(git -C "$control" rev-parse HEAD)
   changed=false
   for poll in $(seq 1 90); do
