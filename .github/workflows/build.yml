@@ -4,7 +4,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dreamlte-lineage24-rom-memory-v2
+  group: dream2lte-lineage24-rom-memory-v2
   cancel-in-progress: false
 jobs:
   build:
@@ -38,7 +38,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-8895-rom-
             ${{ runner.os }}-8895-device-dreamlte-
-      - name: Sync sources and compile S8 ROM
+      - name: Sync sources and compile S8+ ROM
         run: bash ci/run-build.sh
       - name: Save compiler cache
         if: always()
@@ -50,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dreamlte-diagnostics-${{ github.run_number }}
+          name: dream2lte-diagnostics-${{ github.run_number }}
           path: ${{ runner.temp }}/universal8895-logs/
           retention-days: 14
       - name: Upload validated ROM
